@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday Rooba 🎁</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(160deg, #2b0b3f 0%, #5a1e5e 35%, #a13d6b 65%, #ff8bab 100%);
+        }
+
+        #scene {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ---------- Stars ---------- */
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: twinkle 2.5s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* ---------- Butterflies ---------- */
+        .butterfly {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            z-index: 5;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            opacity: 0.95;
+        }
+
+        .butterfly svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .wing {
+            animation: flap 0.28s ease-in-out infinite alternate;
+            transform-origin: 12px 12px;
+        }
+
+        @keyframes flap {
+            0% {
+                transform: scaleX(1);
+            }
+
+            100% {
+                transform: scaleX(0.55);
+            }
+        }
+
+        @keyframes flyPath1 {
+            0% {
+                transform: translate(-10vw, 90vh) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(30vw, 20vh) rotate(15deg);
+            }
+
+            50% {
+                transform: translate(70vw, 60vh) rotate(-10deg);
+            }
+
+            75% {
+                transform: translate(90vw, 10vh) rotate(20deg);
+            }
+
+            100% {
+                transform: translate(110vw, 70vh) rotate(0deg);
+            }
+        }
+
+        @keyframes flyPath2 {
+            0% {
+                transform: translate(110vw, 20vh) rotate(180deg) scale(0.8);
+            }
+
+            25% {
+                transform: translate(70vw, 80vh) rotate(160deg) scale(0.8);
+            }
+
+            50% {
+                transform: translate(40vw, 15vh) rotate(200deg) scale(0.8);
+            }
+
+            75% {
+                transform: translate(10vw, 60vh) rotate(170deg) scale(0.8);
+            }
+
+            100% {
+                transform: translate(-10vw, 30vh) rotate(180deg) scale(0.8);
+            }
+        }
+
+        @keyframes flyPath3 {
+            0% {
+                transform: translate(-10vw, 10vh) rotate(10deg) scale(1.1);
+            }
+
+            30% {
+                transform: translate(40vw, 85vh) rotate(-20deg) scale(1.1);
+            }
+
+            60% {
+                transform: translate(80vw, 30vh) rotate(15deg) scale(1.1);
+            }
+
+            100% {
+                transform: translate(110vw, 50vh) rotate(0deg) scale(1.1);
+            }
+        }
+
+        /* ---------- Gift Box ---------- */
+        #gift-wrap {
+            position: absolute;
+            z-index: 10;
+            cursor: pointer;
+            text-align: center;
+            transition: top 0.35s ease, left 0.35s ease, transform 0.2s;
+        }
+
+        #gift-wrap:hover {
+            transform: scale(1.05);
+        }
+
+        #gift-wrap.hide {
+            display: none;
+        }
+
+        .box-container {
+            position: relative;
+            width: 180px;
+            height: 140px;
+            margin: 0 auto;
+        }
+
+        .lid {
+            position: absolute;
+            top: -30px;
+            left: -10px;
+            width: 200px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff5c8a, #ff89b0);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.6s ease-in, opacity 0.6s ease-in;
+            z-index: 2;
+        }
+
+        .lid::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: -14px;
+            transform: translateX(-50%);
+            width: 34px;
+            height: 34px;
+            background: #ffd23f;
+            border-radius: 50%;
+        }
+
+        .box-body {
+            position: absolute;
+            top: 10px;
+            width: 180px;
+            height: 130px;
+            background: linear-gradient(135deg, #ff87ab, #ffb1c9);
+            border-radius: 6px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        .ribbon-v {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 100%;
+            background: #ffd23f;
+        }
+
+        .lid .ribbon-h {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 100%;
+            background: #ffd23f;
+        }
+
+        #gift-wrap.opened .lid {
+            transform: translate(40px, -140px) rotate(-45deg);
+            opacity: 0;
+        }
+
+        #gift-wrap.shake .box-container {
+            animation: shake 0.3s;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(-8deg);
+            }
+
+            75% {
+                transform: rotate(8deg);
+            }
+        }
+
+        .prompt-text {
+            margin-top: 22px;
+            color: #fff;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.4rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            animation: bob 1.6s ease-in-out infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes bob {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* ---------- Burst hearts/butterflies on open ---------- */
+        .burst-item {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            font-size: 24px;
+            opacity: 0;
+            pointer-events: none;
+            animation: burstFly 1.6s ease-out forwards;
+        }
+
+        @keyframes burstFly {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(var(--rot));
+            }
+        }
+
+        /* ---------- Confetti splash ---------- */
+        .confetti {
+            position: absolute;
+            top: -10px;
+            width: 8px;
+            height: 14px;
+            opacity: 0.9;
+            animation: fall linear forwards;
+            z-index: 9;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0.9;
+            }
+        }
+
+        /* ---------- Message Card ---------- */
+        #card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.7);
+            z-index: 10;
+            max-width: 560px;
+            width: 88%;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 38px 34px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            pointer-events: none;
+        }
+
+        #card.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+            pointer-events: auto;
+        }
+
+        #card h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.6rem;
+            background: linear-gradient(90deg, #ffe27a, #ff8bab, #ffe27a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 6px;
+        }
+
+        #card .sub {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 18px;
+        }
+
+        #card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 14px;
+            opacity: 0.95;
+        }
+
+        #card .sorry {
+            font-style: italic;
+            color: #ffe27a;
+            margin-bottom: 18px;
+        }
+
+        #card .signoff {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.3rem;
+            margin-top: 10px;
+        }
+
+        #replay {
+            margin-top: 20px;
+            border: none;
+            background: linear-gradient(135deg, #ff5c8a, #ffb347);
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s;
+        }
+
+        #replay:hover {
+            transform: scale(1.06);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="scene">
+
+        <!-- stars -->
+        <div id="stars-layer"></div>
+
+        <!-- butterflies -->
+        <div id="butterflies-layer"></div>
+
+        <!-- gift box -->
+        <div id="gift-wrap">
+            <div class="box-container">
+                <div class="lid">
+                    <div class="ribbon-h"></div>
+                </div>
+                <div class="box-body">
+                    <div class="ribbon-v"></div>
+                </div>
+            </div>
+            <div class="prompt-text" id="prompt-text">🎁 Try to catch me! 🎁</div>
+        </div>
+
+        <!-- message card -->
+        <div id="card">
+            <h1>Happy Birthday, Rooba! 🎂</h1>
+            <div class="sub">🦋 💕 🎉 💕 🦋</div>
+            <p>I'll be honest — I completely forgot the exact date this year (I'm sorry about that!),
+                but not one bit of how much you mean to me got forgotten along with it.</p>
+            <p class="sorry">Sorry for being late, but never sorry for celebrating you. 🌸</p>
+            <p>You bring so much color, laughter and warmth into everything around you —
+                just like these butterflies filling the sky right now. I hope this new year
+                of your life is soft on you, wildly happy, and full of everything you deserve.</p>
+            <div class="signoff">With love, always praveen. 💖</div>
+            <button id="replay">🎁 Open Again</button>
+        </div>
+
+    </div>
+
+    <script>
+        const scene = document.getElementById('scene');
+        const starsLayer = document.getElementById('stars-layer');
+        const flyLayer = document.getElementById('butterflies-layer');
+        const giftWrap = document.getElementById('gift-wrap');
+        const promptText = document.getElementById('prompt-text');
+        const card = document.getElementById('card');
+        const replayBtn = document.getElementById('replay');
+
+        // ---------- Stars ----------
+        function makeStars(n) {
+            starsLayer.innerHTML = '';
+            for (let i = 0; i < n; i++) {
+                const s = document.createElement('div');
+                s.className = 'star';
+                const size = Math.random() * 3 + 1;
+                s.style.width = size + 'px';
+                s.style.height = size + 'px';
+                s.style.left = Math.random() * 100 + 'vw';
+                s.style.top = Math.random() * 100 + 'vh';
+                s.style.animationDelay = (Math.random() * 2.5) + 's';
+                starsLayer.appendChild(s);
+            }
+        }
+        makeStars(60);
+
+        // ---------- Butterflies ----------
+        const colors = [
+            ['#ff6fa3', '#ffd166'],
+            ['#8ec6ff', '#ffffff'],
+            ['#c68eff', '#ffe27a'],
+            ['#ff9ecb', '#ffffff'],
+            ['#7ee8fa', '#fddb92']
+        ];
+        function butterflySVG(c1, c2) {
+            return `<svg viewBox="0 0 24 24">
+    <g class="wing">
+      <path d="M12 12 C6 2, -2 4, 3 12 C-2 20, 6 22, 12 12 Z" fill="${c1}"/>
+    </g>
+    <g class="wing" style="transform: scaleX(-1); transform-origin:12px 12px;">
+      <path d="M12 12 C6 2, -2 4, 3 12 C-2 20, 6 22, 12 12 Z" fill="${c2}"/>
+    </g>
+    <rect x="11" y="6" width="2" height="12" rx="1" fill="#4a3b2a"/>
+  </svg>`;
+        }
+        const paths = ['flyPath1', 'flyPath2', 'flyPath3'];
+        function makeButterflies(n) {
+            flyLayer.innerHTML = '';
+            for (let i = 0; i < n; i++) {
+                const b = document.createElement('div');
+                b.className = 'butterfly';
+                const [c1, c2] = colors[i % colors.length];
+                b.innerHTML = butterflySVG(c1, c2);
+                const path = paths[i % paths.length];
+                const dur = 10 + Math.random() * 8;
+                const delay = Math.random() * 6;
+                b.style.animationName = path;
+                b.style.animationDuration = dur + 's';
+                b.style.animationDelay = '-' + delay + 's';
+                flyLayer.appendChild(b);
+            }
+        }
+        makeButterflies(12);
+
+        // ---------- Dodge game ----------
+        let dodgesNeeded = 3 + Math.floor(Math.random() * 3); // 3 to 5 dodges before it can open
+        let dodgeCount = 0;
+        const dodgeMessages = ["Nice try! 😜", "Almost had me!", "Ooh, so close!", "Keep trying! 🎯", "You're getting warmer..."];
+
+        function placeBoxRandomly() {
+            const boxW = 180, boxH = 190; // includes prompt text space
+            const maxX = window.innerWidth - boxW - 20;
+            const maxY = window.innerHeight - boxH - 20;
+            const x = 10 + Math.random() * Math.max(maxX, 0);
+            const y = 10 + Math.random() * Math.max(maxY, 0);
+            giftWrap.style.left = x + 'px';
+            giftWrap.style.top = y + 'px';
+        }
+        // initial center placement
+        function centerBox() {
+            giftWrap.style.left = (window.innerWidth / 2 - 90) + 'px';
+            giftWrap.style.top = (window.innerHeight / 2 - 100) + 'px';
+        }
+        centerBox();
+
+        function dodge() {
+            dodgeCount++;
+            giftWrap.classList.add('shake');
+            setTimeout(() => giftWrap.classList.remove('shake'), 300);
+            promptText.textContent = dodgeMessages[Math.floor(Math.random() * dodgeMessages.length)];
+            placeBoxRandomly();
+        }
+
+        // ---------- Gift opening ----------
+        function burstEffects() {
+            const emojis = ['💖', '💕', '🦋', '✨', '🎉', '💗', '🌸'];
+            for (let i = 0; i < 26; i++) {
+                const el = document.createElement('div');
+                el.className = 'burst-item';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 120 + Math.random() * 220;
+                el.style.setProperty('--dx', (Math.cos(angle) * dist) + 'px');
+                el.style.setProperty('--dy', (Math.sin(angle) * dist - 60) + 'px');
+                el.style.setProperty('--rot', (Math.random() * 360 - 180) + 'deg');
+                el.style.animationDelay = (Math.random() * 0.3) + 's';
+                scene.appendChild(el);
+                setTimeout(() => el.remove(), 2000);
+            }
+        }
+
+        function confettiSplash() {
+            const colorsC = ['#ff5c8a', '#ffd23f', '#7ee8fa', '#c68eff', '#ff9ecb', '#8ec6ff'];
+            for (let i = 0; i < 50; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.background = colorsC[Math.floor(Math.random() * colorsC.length)];
+                c.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+                c.style.animationDelay = (Math.random() * 0.5) + 's';
+                scene.appendChild(c);
+                setTimeout(() => c.remove(), 5000);
+            }
+        }
+
+        function openGift() {
+            promptText.textContent = "🎉 Got it! 🎉";
+            giftWrap.classList.add('opened');
+            burstEffects();
+            confettiSplash();
+            setTimeout(() => {
+                giftWrap.classList.add('hide');
+                card.classList.add('show');
+            }, 700);
+        }
+
+        giftWrap.addEventListener('click', () => {
+            if (dodgeCount < dodgesNeeded) {
+                dodge();
+            } else {
+                openGift();
+            }
+        });
+
+        replayBtn.addEventListener('click', () => {
+            card.classList.remove('show');
+            dodgeCount = 0;
+            dodgesNeeded = 3 + Math.floor(Math.random() * 3);
+            promptText.textContent = "🎁 Try to catch me! 🎁";
+            setTimeout(() => {
+                giftWrap.classList.remove('opened', 'hide');
+                centerBox();
+            }, 500);
+        });
+
+        window.addEventListener('resize', () => {
+            if (!giftWrap.classList.contains('hide')) {
+                // keep it within bounds on resize
+                const rect = giftWrap.getBoundingClientRect();
+                if (rect.right > window.innerWidth || rect.bottom > window.innerHeight) {
+                    placeBoxRandomly();
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>
